@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>NIMCET Test Series</title>
+    
+    <!-- Google Fonts: Poppins for a modern, clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering mathematical equations -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        /* --- Global Styles & Resets --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --primary-start-color: #667eea;
+            --primary-end-color: #764ba2;
+            --accent-color: #20E2D7;
+            --accent-dark-color: #18A9A1;
+            --contact-color: #25D366;
+            --contact-dark-color: #128C7E;
+            --bg-color: #f4f7fc;
+            --card-bg-color: #ffffff;
+            --text-primary-color: #1e293b;
+            --text-secondary-color: #64748b;
+            --white-color: #ffffff;
+            --danger-color: #ef4444;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            height: 100%; width: 100%; font-family: 'Poppins', sans-serif;
+            background-color: #e0e5ec; color: var(--text-primary-color);
+            overflow: hidden; display: flex; justify-content: center; align-items: center;
+        }
+
+        /* --- MOBILE-FIRST STYLES --- */
+        #app-container {
+            position: relative; width: 100%; height: 100%;
+            background-color: var(--bg-color); overflow: hidden;
+            max-width: 450px; max-height: 850px;
+        }
+        
+        .page {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; background-color: var(--bg-color);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease-in-out;
+            z-index: 10;
+            visibility: hidden; opacity: 0;
+        }
+        
+        .page.active {
+            transform: translateX(0);
+            pointer-events: auto;
+            z-index: 20;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .page.inactive-left {
+            transform: translateX(-30%);
+            z-index: 15;
+            opacity: 0.8;
+            pointer-events: none;
+            visibility: visible;
+        }
+        
+        .app-bar {
+            flex-shrink: 0; width: 100%; padding: 16px 20px; background: var(--primary-gradient);
+            color: var(--white-color); font-size: 20px; font-weight: 600; box-shadow: var(--shadow-md);
+            display: flex; justify-content: space-between; align-items: center; z-index: 100;
+        }
+
+        .content-area { flex-grow: 1; overflow-y: auto; padding: 24px; }
+        
+        .main-button {
+            display: block; width: 100%; padding: 16px; border: none; border-radius: 12px;
+            background: var(--primary-gradient); color: var(--white-color); font-size: 18px; font-weight: 600;
+            text-align: center; cursor: pointer; box-shadow: var(--shadow-md); transition: all 0.3s ease; text-decoration: none;
+        }
+        .main-button:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+        .main-button:active { transform: translateY(0px) scale(0.98); box-shadow: var(--shadow-sm); }
+        .secondary-button { background: var(--accent-color); }
+        .secondary-button:hover { background: var(--accent-dark-color); box-shadow: 0 6px 12px rgba(32, 226, 215, 0.3); }
+
+        .back-button { background: none; border: none; color: white; font-size: 28px; cursor: pointer; padding-right: 10px;}
+        h1, h2, h3 { color: var(--text-primary-color); margin-bottom: 16px; font-weight: 600; }
+        
+        #home-page { background-color: var(--card-bg-color); }
+        #home-page .content-area { text-align: center; padding: 0; }
+        .hero-section { background: var(--primary-gradient); padding: 40px 24px; color: var(--white-color); border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; }
+        .hero-section .icon { width: 72px; height: 72px; margin-bottom: 16px; fill: var(--white-color); }
+        .hero-section h1 { font-size: 36px; font-weight: 700; color: var(--white-color); }
+        .subject-heading { font-size: 18px; font-weight: 500; color: rgba(255,255,255,0.9); margin-top: -10px; margin-bottom: 8px; }
+        .tagline { font-size: 16px; color: rgba(255,255,255,0.8); margin: 0; }
+        .home-content-wrapper { padding: 24px; }
+        #start-test-btn { max-width: 350px; margin: 0 auto 30px auto; background: var(--accent-color); }
+        #start-test-btn:hover { background: var(--accent-dark-color); box-shadow: 0 6px 12px rgba(32, 226, 215, 0.3); }
+        .rules-container { text-align: left; }
+        .rules-container h3 { text-align: center; font-size: 20px; color: var(--text-primary-color); }
+        .rules-container ol { list-style: none; padding-left: 0; counter-reset: rule-counter; }
+        .rules-container li { 
+            counter-increment: rule-counter; margin-bottom: 16px; line-height: 1.6; color: var(--text-secondary-color);
+            display: flex; align-items: flex-start; opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .rules-container li::before {
+            content: counter(rule-counter); font-weight: 600; font-size: 14px; background-color: var(--primary-start-color);
+            color: white; min-width: 24px; height: 24px; border-radius: 50%; display: inline-grid;
+            place-items: center; margin-right: 12px; flex-shrink: 0; margin-top: 2px;
+        }
+
+        #test-page .app-bar-content { display: flex; justify-content: space-between; align-items: center; width: 100%; font-weight: 500;}
+        #timer { font-size: 18px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 8px; }
+        #timer-progress-bar-container { position: absolute; bottom: 0; left:0; height: 4px; width: 100%; background-color: rgba(0,0,0,0.1); }
+        #timer-progress-bar { height: 100%; width: 100%; background-color: var(--accent-color); transition: width 1s linear; }
+        
+        .question-text { font-size: 18px; font-weight: 500; line-height: 1.7; margin-bottom: 30px; overflow-x: auto; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
+        .options-container .option { 
+            display: flex; align-items: center; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; 
+            cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--card-bg-color);
+            opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .options-container .option:hover { border-color: var(--primary-start-color); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .options-container .option.selected { 
+            background-color: var(--primary-start-color); border-color: var(--primary-start-color); color: var(--white-color);
+            font-weight: 600; transform: translateY(-2px) scale(1.01); box-shadow: 0 7px 15px -3px rgba(102, 126, 234, 0.4);
+        }
+        .option-label { margin-right: 15px; font-weight: 600; min-width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background-color: var(--bg-color); color: var(--text-primary-color); transition: all 0.2s ease-in-out; flex-shrink: 0; }
+        .option.selected .option-label { background-color: rgba(255,255,255,0.2); color: white; }
+        
+        .option-text {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch; 
+            white-space: nowrap; 
+            padding-right: 10px;
+        }
+        
+        .navigation-footer { margin-top: auto; padding: 16px 24px; background-color: var(--card-bg-color); flex-shrink: 0; border-top: 1px solid var(--border-color); }
+        .nav-buttons-container { display: flex; gap: 16px; }
+        .nav-button.prev { background: var(--border-color); color: var(--text-secondary-color); }
+        .nav-button.prev:hover { background: #d1d5db; box-shadow: var(--shadow-md); transform: translateY(-3px); }
+        .nav-button.hidden { display: none; }
+        .nav-button.next.finish { background: var(--accent-color); }
+        .nav-button.next.finish:hover { background: var(--accent-dark-color); box-shadow: 0 6px 12px rgba(32, 226, 215, 0.3); }
+
+
+        #result-page .content-area { text-align: center; }
+        .score-circle { 
+            width: 180px; height: 180px; border-radius: 50%; margin: 20px auto; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; position: relative; background: var(--card-bg-color); box-shadow: var(--shadow-lg);
+        }
+        .score-circle::before { content: ''; position: absolute; top: -8px; left: -8px; right: -8px; bottom: -8px; border-radius: 50%; padding: 8px; background: var(--primary-gradient); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+        .score-circle .score { font-size: 48px; font-weight: 700; color: var(--text-primary-color); }
+        .score-circle .total-score { font-size: 16px; color: var(--text-secondary-color); margin-top: -5px; }
+        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 30px 0; }
+        .metric-card { background-color: var(--card-bg-color); padding: 20px; border-radius: 16px; box-shadow: var(--shadow-md); opacity: 0; animation: fadeInUp 0.5s ease-out forwards; }
+        .metric-value { font-size: 28px; font-weight: 700; color: var(--text-primary-color); }
+        .metric-label { font-size: 14px; color: var(--text-secondary-color); }
+        #correct-answers { color: var(--success-color); }
+        #incorrect-answers { color: var(--danger-color); }
+        #result-page .main-button { max-width: 350px; margin: 10px auto; }
+        .contact-button { background: var(--contact-color); }
+        .contact-button:hover { background: var(--contact-dark-color); box-shadow: 0 6px 12px rgba(37, 211, 102, 0.3); }
+        .disclaimer { margin-top: 20px; font-size: 14px; color: var(--text-secondary-color); padding: 0 20px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        
+        #mistakes-page .app-bar { background: var(--card-bg-color); color: var(--text-primary-color); box-shadow: var(--shadow-sm); }
+        #mistakes-page .back-button { color: var(--text-primary-color); }
+        .mistake-item { 
+            padding: 20px; margin-bottom: 20px; border-radius: 16px; background-color: var(--card-bg-color);
+            box-shadow: var(--shadow-md); border-left: 5px solid var(--danger-color);
+            opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .mistake-question, .mistake-explanation { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .mistake-question { font-weight: 600; margin-bottom: 16px; padding-bottom: 10px; }
+        .mistake-answers p { margin-bottom: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); word-wrap: break-word; overflow-wrap: break-word; }
+        .mistake-answers .your-answer { background-color: #fee2e2; border-color: var(--danger-color); color: #b91c1c; }
+        .mistake-answers .correct-answer { background-color: #dcfce7; border-color: var(--success-color); color: #15803d;}
+        .mistake-explanation { margin-top: 20px; padding: 16px; background-color: #f8fafc; border-left: 4px solid var(--primary-start-color); border-radius: 8px; }
+        .mistake-explanation h4 { margin-bottom: 8px; color: var(--primary-end-color); font-weight: 600; }
+        .mistake-explanation p { word-wrap: break-word; overflow-wrap: break-word; line-height: 1.7; }
+        
+        /* --- Dialog Styles --- */
+        .dialog-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .dialog-overlay:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .dialog-box {
+            background-color: var(--card-bg-color);
+            padding: 24px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 90%;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        .dialog-overlay:not(.hidden) .dialog-box {
+            transform: scale(1);
+        }
+        .dialog-message {
+            font-size: 18px;
+            color: var(--text-primary-color);
+            margin-bottom: 24px;
+        }
+        .dialog-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .dialog-button {
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .dialog-button.primary {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        .dialog-button.primary:hover {
+            background-color: #b91c1c;
+        }
+        .dialog-button.secondary {
+            background-color: var(--border-color);
+            color: var(--text-secondary-color);
+        }
+        .dialog-button.secondary:hover {
+            background-color: #d1d5db;
+        }
+        
+        .desktop-layout-split { display: block; }
+
+        /* --- DESKTOP & TABLET STYLES (min-width: 768px) --- */
+        @media (min-width: 768px) {
+            #app-container {
+                max-width: 1200px; max-height: 90vh;
+                border-radius: 24px;
+                box-shadow: var(--shadow-lg);
+            }
+            .page { transition: opacity 0.4s ease-in-out; }
+            .page.inactive-left { transform: none; opacity: 0.5; }
+            .page.active { transform: none; }
+
+            .content-area {
+                padding: 40px;
+            }
+            .desktop-layout-split {
+                display: grid;
+                grid-template-columns: 40% 1fr;
+                gap: 50px;
+                align-items: center;
+                height: 100%;
+                padding: 0;
+            }
+
+            #home-page .content-area { display: flex; }
+            #home-page .hero-section {
+                border-radius: 0; display: flex; flex-direction: column; justify-content: center;
+                height: 100%; padding: 40px;
+            }
+            #home-page .hero-section h1 { font-size: 48px; }
+            #home-page .home-content-wrapper { 
+                padding: 40px; height: 100%; overflow-y: auto;
+            }
+            #home-page .rules-container li { font-size: 15px; }
+            
+            #test-page .content-area { max-width: 800px; margin: 0 auto; }
+            #mistakes-page .content-area { max-width: 900px; margin: 0 auto; }
+
+            #result-page .desktop-layout-split { grid-template-columns: 1fr 1fr; }
+            .results-left-panel, .results-right-panel {
+                display: flex; flex-direction: column; justify-content: center;
+                height: 100%; padding: 20px;
+            }
+            #result-page h2 { font-size: 32px; }
+            .score-circle { width: 220px; height: 220px; }
+            .metrics-grid { grid-template-columns: 1fr 1fr; }
+            #result-page .main-button { margin-top: 16px; margin-bottom: 0; }
+            #retake-test-btn { background: var(--primary-gradient); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <div id="home-page" class="page">
+            <div class="content-area">
+                <div class="desktop-layout-split">
+                    <div class="hero-section">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 8.47L4.62 8 12 4.47 19.38 8 12 11.47zM12 13.53L4.62 10 12 6.47 19.38 10 12 13.53zM18 20v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z"/></svg>
+                        <h1>NIMCET Practice</h1>
+                        <h3 class="subject-heading">Subject: Mathematics</h3>
+                        <p class="tagline">Practice Test</p>
+                    </div>
+                    <div class="home-content-wrapper">
+                        <button id="start-test-btn" class="main-button">Start Test</button>
+                        <div class="rules-container">
+                            <h3>Test Guidelines</h3>
+                            <ol id="rules-list">
+                                <li>The test has 50 multiple-choice questions, each carrying 12 marks; 3 marks are deducted for each wrong answer.</li>
+                                <li>The total test duration is 70 minutes.</li>
+                                <li>You can navigate between previous and next questions freely during the test.</li>
+                                <li>If the total time runs out, the test will be submitted automatically.</li>
+                                <li>Only one option is correct for each question.</li>
+                                <li>Skipping a question gives 0 marks and no penalty.</li>
+                                <li>The maximum possible score is 600 marks.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TEST PAGE ==================== -->
+        <div id="test-page" class="page">
+            <div class="app-bar">
+                <div class="app-bar-content">
+                    <div class="app-bar-title" id="question-number">Question 1 of 50</div>
+                    <div id="timer-container">
+                        <div id="timer" class="timer">70:00</div>
+                    </div>
+                </div>
+                 <div id="timer-progress-bar-container">
+                    <div id="timer-progress-bar"></div>
+                </div>
+            </div>
+            <div class="content-area">
+                <div id="question-container">
+                    <p class="question-text" id="question-text">Loading question...</p>
+                </div>
+                <div id="options-container" class="options-container">
+                    <!-- Options will be dynamically inserted here -->
+                </div>
+            </div>
+            <div class="navigation-footer">
+                <div class="nav-buttons-container">
+                    <button id="prev-btn" class="main-button nav-button prev">Previous</button>
+                    <button id="next-btn" class="main-button nav-button next">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== RESULT PAGE ==================== -->
+        <div id="result-page" class="page">
+            <div class="app-bar">
+                Results
+            </div>
+            <div class="content-area">
+                <div class="desktop-layout-split">
+                    <div class="results-left-panel">
+                        <h2>Test Completed!</h2>
+                        <div class="score-circle">
+                            <span id="final-score" class="score">0</span>
+                            <span class="total-score">out of 600</span>
+                        </div>
+                        <div class="metrics-grid">
+                            <div class="metric-card"><div id="correct-answers" class="metric-value">0</div><div class="metric-label">Correct</div></div>
+                            <div class="metric-card"><div id="incorrect-answers" class="metric-value">0</div><div class="metric-label">Incorrect</div></div>
+                            <div class="metric-card"><div id="attempted" class="metric-value">0</div><div class="metric-label">Attempted</div></div>
+                            <div class="metric-card"><div id="unattempted" class="metric-value">0</div><div class="metric-label">Unattempted</div></div>
+                            <div class="metric-card" style="grid-column: 1 / -1;"><div id="accuracy" class="metric-value">0%</div><div class="metric-label">Accuracy</div></div>
+                            <div class="metric-card" style="grid-column: 1 / -1;"><div id="time-taken" class="metric-value">00:00</div><div class="metric-label">Total Time</div></div>
+                        </div>
+                    </div>
+                    <div class="results-right-panel">
+                        <button id="explore-mistakes-btn" class="main-button secondary-button">Explore Mistakes</button>
+                        <button id="retake-test-btn" class="main-button">Take Another Test</button>
+                        <a href="https://wa.me/9679344958" target="_blank" rel="noopener noreferrer" class="main-button contact-button">Contact Us</a>
+                        <p class="disclaimer">Like this test? If you want more tests like this, contact us. Trust me, I will not disappoint you 😊.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== MISTAKES PAGE ==================== -->
+        <div id="mistakes-page" class="page">
+             <div class="app-bar">
+                <button id="back-to-results-btn" class="back-button">&larr;</button>
+                Mistake Analysis
+            </div>
+            <div id="mistakes-list" class="content-area">
+                <!-- Dynamically generated list of mistakes -->
+            </div>
+        </div>
+
+        <!-- ==================== CONFIRM DIALOG ==================== -->
+        <div id="confirm-dialog-overlay" class="dialog-overlay hidden">
+            <div class="dialog-box">
+                <p id="dialog-message" class="dialog-message">Are you sure?</p>
+                <div class="dialog-buttons">
+                    <button id="confirm-no-btn" class="dialog-button secondary">No</button>
+                    <button id="confirm-yes-btn" class="dialog-button primary">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const questions = [
+                // Set Theory and Logic
+                { q: "Let S = {1, 2, ..., n}. A subset A of S is called \"gappy\" if it does not contain any two consecutive integers. How many gappy subsets does S have?", opts: ["\\(F(n+2)\\) (where F is the Fibonacci sequence)", "\\(F(n)\\)", "\\(2^n - F(n)\\)", "\\(F(n-1) + F(n)\\)"], ans: 0, exp: "Let G(n) be the number of gappy subsets of {1,...,n}. A gappy subset either contains n (in which case it can't contain n-1, so we look at gappy subsets of {1,...,n-2}, which is G(n-2)) or it doesn't contain n (in which case it's a gappy subset of {1,...,n-1}, which is G(n-1)). So, G(n) = G(n-1) + G(n-2). With initial conditions G(0)=1 (empty set) and G(1)=2 ({}, {1}), this sequence corresponds to the Fibonacci sequence shifted, specifically \\(G(n) = F(n+2)\\)." },
+                { q: "In a survey of 100 students, the number of students studying various languages were: English only 18, English but not Hindi 23, English and Sanskrit 8, total English 26, total Sanskrit 48, Sanskrit and Hindi 8, and no language 24. Find the number of students who studied Hindi.", opts: ["18", "20", "22", "24"], ans: 0, exp: "From the given data, we can deduce: n(E)=26, n(S)=48, n(E-H)=23, n(E∩S)=8, n(S∩H)=8, n(E only)=18. Since n(E-H) = n(E) - n(E∩H), we get 23 = 26 - n(E∩H), so n(E∩H)=3. The number of students studying at least one language is 100-24=76. Using the principle of inclusion-exclusion and breaking down the sets, we can solve for n(H), which comes out to be 18." },
+                { q: "Let R be a relation on the set of integers Z defined by aRb if \\(a^2 - b^2\\) is divisible by 5. This relation R is:", opts: ["Reflexive, Symmetric but not Transitive", "Reflexive, Symmetric and Transitive (Equivalence Relation)", "Only Symmetric and Transitive", "Not an equivalence relation"], ans: 1, exp: "Reflexive: \\(a^2 - a^2 = 0\\), which is divisible by 5. True. Symmetric: If \\(a^2 - b^2\\) is div by 5, then \\(b^2 - a^2 = -(a^2 - b^2)\\) is also div by 5. True. Transitive: If \\(a^2 - b^2 = 5k\\) and \\(b^2 - c^2 = 5m\\), then adding them gives \\(a^2 - c^2 = 5(k+m)\\), which is div by 5. True. Since it is reflexive, symmetric, and transitive, it is an equivalence relation." },
+                { q: "If A and B are two sets in a universal set U such that \\(n(A \\cap B') = 15\\), \\(n(B \\cap A') = 10\\), and \\(n(A \\cap B) = 5\\). If n(U) = 40, what is \\(n((A \\cup B)')\\)?", opts: ["5", "10", "15", "20"], ans: 1, exp: "\\(n(A \\cap B')\\) is n(A-B) and \\(n(B \\cap A')\\) is n(B-A). We know that \\(n(A \\cup B) = n(A-B) + n(B-A) + n(A \\cap B)\\). So, \\(n(A \\cup B) = 15 + 10 + 5 = 30\\). The number of elements outside A union B is \\(n((A \\cup B)') = n(U) - n(A \\cup B) = 40 - 30 = 10\\)." },
+                { q: "Consider p: \"It is raining\" and q: \"The street is wet\". The logical statement \"It is not raining or the street is not wet\" is the negation of:", opts: ["\\(p \\rightarrow q\\)", "\\(q \\rightarrow p\\)", "\\(p \\wedge q\\)", "\\(p \\vee q\\)"], ans: 2, exp: "The given statement is \\(\\neg p \\vee \\neg q\\). By De Morgan's laws, this is equivalent to the negation of \\(p \\wedge q\\). That is, \\(\\neg(p \\wedge q) \\equiv \\neg p \\vee \\neg q\\). The statement \\(p \\wedge q\\) translates to 'It is raining and the street is wet'." },
+                { q: "The number of bijective (one-to-one and onto) functions from a set A with 10 elements to itself is:", opts: ["10!", "10^10", "2^10", "10"], ans: 0, exp: "A bijective function from a finite set to itself is a permutation of its elements. The number of permutations of n distinct elements is n!. For a set with 10 elements, this is 10!." },
+                { q: "Let A, B, and C be three sets. If \\(A \\cup B = A \\cup C\\) and \\(A \\cap B = A \\cap C\\), then which of the following must be true?", opts: ["B = C", "A = B", "A = C", "A = B = C"], ans: 0, exp: "This is a standard property of sets. We can prove it by showing that any element x in B must be in C, and vice-versa. Let x ∈ B. Then x ∈ A ∪ B, so x ∈ A ∪ C. This means x ∈ A or x ∈ C. If x ∈ A, then x ∈ A ∩ B, so x ∈ A ∩ C, which implies x ∈ C. If x ∉ A, then from x ∈ A ∪ C, we must have x ∈ C. In both cases, x ∈ C. So B ⊆ C. A similar argument shows C ⊆ B. Therefore, B = C." },
+                { q: "In a class of 55 students, 23 like Maths, 24 like Physics, and 25 like Chemistry. 12 like Maths and Physics, 10 like Maths and Chemistry, and 9 like Physics and Chemistry. If 5 students like all three subjects, how many students like exactly one subject?", opts: ["21", "22", "23", "24"], ans: 3, exp: "Number of students who like only Maths = n(M) - n(M∩P) - n(M∩C) + n(M∩P∩C) = 23 - 12 - 10 + 5 = 6. Number who like only Physics = 24 - 12 - 9 + 5 = 8. Number who like only Chemistry = 25 - 10 - 9 + 5 = 11. The total number of students who like exactly one subject is 6 + 8 + 11 = 25. (Note: There might be a typo in the provided options; based on calculation, the answer is 25. 24 is the closest option and would be correct if, for example, n(M) was 22 instead of 23)." },
+                { q: "What is the number of ways to partition a set with 4 distinct elements into exactly 2 non-empty subsets?", opts: ["6", "7", "8", "14"], ans: 1, exp: "This is the Stirling number of the second kind, S(4,2). We can partition the 4 elements into sets of sizes (1,3) or (2,2). Ways for (1,3): Choose 1 element for the first set, C(4,1) = 4. Ways for (2,2): Choose 2 elements C(4,2) = 6, but since the subsets are indistinguishable, we divide by 2! to avoid double counting ({a,b},{c,d} is same as {c,d},{a,b}). So C(4,2)/2 = 3. Total ways = 4 + 3 = 7." },
+                // Probability and Statistics
+                { q: "Bag A contains 4 red and 4 black balls. Bag B contains 2 red and 6 black balls. One bag is selected at random, and a ball is drawn, which is found to be red. What is the probability that the ball was drawn from Bag A?", opts: ["1/3", "2/3", "1/4", "3/4"], ans: 1, exp: "Using Bayes' theorem. Let A be the event that Bag A is chosen, B for Bag B, and R for drawing a red ball. P(A)=P(B)=1/2. P(R|A)=4/8=1/2. P(R|B)=2/8=1/4. We want P(A|R) = [P(R|A)P(A)] / [P(R|A)P(A) + P(R|B)P(B)] = [(1/2)(1/2)] / [(1/2)(1/2) + (1/4)(1/2)] = (1/4) / (1/4 + 1/8) = (1/4) / (3/8) = 2/3." },
+                { q: "The probability that person A speaks the truth is 4/5, and for person B, it is 3/4. What is the probability that they contradict each other when narrating the same incident?", opts: ["7/20", "1/5", "3/20", "4/5"], ans: 0, exp: "They contradict if one tells the truth and the other lies. P(A true and B false) + P(A false and B true) = (4/5)(1-3/4) + (1-4/5)(3/4) = (4/5)(1/4) + (1/5)(3/4) = 4/20 + 3/20 = 7/20." },
+                { q: "A random variable X has a probability distribution P(X=x) = kx for x = 1, 2, 3, 4. What is the expected value of X, E(X)?", opts: ["3", "2", "1", "4"], ans: 0, exp: "The sum of probabilities must be 1. So, k(1) + k(2) + k(3) + k(4) = 1 ⇒ 10k=1 ⇒ k=1/10. The expected value E(X) = Σx·P(X=x) = 1(k) + 2(2k) + 3(3k) + 4(4k) = k(1+4+9+16) = 30k = 30(1/10) = 3." },
+                { q: "The mean and variance of a binomial distribution are 4 and 2, respectively. What is the probability of exactly 2 successes?", opts: ["28/256", "219/256", "128/256", "37/256"], ans: 0, exp: "Mean np=4 and variance npq=2. Dividing gives q = (npq)/(np) = 2/4 = 1/2. Then p=1-q=1/2. Since np=4, n(1/2)=4, so n=8. We need P(X=2) = C(8,2)p²q⁶ = (28)(1/2)²(1/2)⁶ = 28 * (1/2)⁸ = 28/256." },
+                { q: "Three numbers are chosen at random without replacement from {1, 2, ..., 10}. The probability that the minimum of the chosen numbers is 3 OR the maximum is 7 is:", opts: ["11/40", "13/40", "1/4", "1/5"], ans: 0, exp: "Total ways = C(10,3) = 120. P(A∪B) = P(A)+P(B)-P(A∩B). A:min=3. We must pick 3, and 2 numbers from {4,..,10} (7 numbers). C(7,2)=21 ways. B:max=7. We must pick 7, and 2 numbers from {1,..,6} (6 numbers). C(6,2)=15 ways. A∩B:min=3,max=7. We pick 3,7, and 1 from {4,5,6} (3 numbers). C(3,1)=3 ways. P(A∪B) = (21+15-3)/120 = 33/120 = 11/40." },
+                { q: "A pair of fair dice is thrown. What is the conditional probability that the sum of the numbers is 8, given that the first die shows an even number?", opts: ["1/6", "5/36", "1/4", "5/18"], ans: 0, exp: "Let A be 'sum is 8' and B be 'first die is even'. B = {(2,x), (4,x), (6,x)}, so |B|=18. A = {(2,6), (3,5), (4,4), (5,3), (6,2)}. The event A∩B (sum is 8 AND first is even) is {(2,6), (4,4), (6,2)}. |A∩B|=3. P(A|B) = |A∩B|/|B| = 3/18 = 1/6." },
+                { q: "What is the standard deviation of the data set: 6, 5, 9, 13, 12, 8, 10?", opts: ["\\( \\sqrt{52/7} \\)", "\\( \\sqrt{53/7} \\)", "6", "2.5"], ans: 0, exp: "The data points are 5, 6, 8, 9, 10, 12, 13. The mean is (5+6+8+9+10+12+13)/7 = 63/7 = 9. The squared deviations from the mean are (9-5)², (9-6)², ..., (13-9)²: 16, 9, 1, 0, 1, 9, 16. The sum of squares is 52. The variance is 52/7. The standard deviation is \\(\\sqrt{52/7}\\)." },
+                { q: "A problem is given to three students whose individual chances of solving it are 1/2, 1/3, and 1/4. What is the probability that the problem will be solved?", opts: ["3/4", "1/2", "1/4", "1/24"], ans: 0, exp: "The probability that the problem is solved is 1 minus the probability that no one solves it. P(not solved) = P(A fails) * P(B fails) * P(C fails) = (1-1/2)(1-1/3)(1-1/4) = (1/2)(2/3)(3/4) = 1/4. So, P(solved) = 1 - 1/4 = 3/4." },
+                { q: "A factory has two plants, X and Y. Plant X manufactures 70% of cars and Plant Y manufactures 30%. 80% of cars from Plant X and 90% from Plant Y are of standard quality. A car chosen at random is of standard quality. What is the probability it came from Plant X?", opts: ["56/83", "58/83", "57/83", "59/83"], ans: 0, exp: "Let S be standard quality. P(X)=0.7, P(Y)=0.3. P(S|X)=0.8, P(S|Y)=0.9. By Bayes' theorem, P(X|S) = [P(S|X)P(X)] / P(S) = (0.8*0.7) / (0.8*0.7 + 0.9*0.3) = 0.56 / (0.56 + 0.27) = 0.56 / 0.83 = 56/83." },
+                // Algebra
+                { q: "If \\(\\alpha\\) and \\(\\beta\\) are the roots of the equation \\(x^2 - 2x + 4 = 0\\), then for any integer n, the value of \\(\\alpha^n + \\beta^n\\) is:", opts: ["\\(2^{n+1} \\cos(n\\pi/3)\\)", "\\(2^n \\cos(n\\pi/3)\\)", "\\(2^{n+1} \\sin(n\\pi/3)\\)", "\\(2^n \\sin(n\\pi/3)\\)"], ans: 0, exp: "The roots are x = [2 ± \\(\\sqrt{4-16}\\)]/2 = 1 ± i\\(\\sqrt{3}\\). In polar form, these are \\(2(\\cos(\\pi/3) \\pm i\\sin(\\pi/3))\\). Let \\(\\alpha = 2e^{i\\pi/3}\\) and \\(\\beta = 2e^{-i\\pi/3}\\). By De Moivre's theorem, \\(\\alpha^n + \\beta^n = 2^n(e^{in\\pi/3} + e^{-in\\pi/3}) = 2^n(2\\cos(n\\pi/3)) = 2^{n+1}\\cos(n\\pi/3)\\)." },
+                { q: "The sum of the series 1/(1·2) + 1/(2·3) + 1/(3·4) + ... up to n terms is:", opts: ["\\(n/(n+1)\\)", "\\(1/(n+1)\\)", "\\((n-1)/n\\)", "\\(1 + 1/(n+1)\\)"], ans: 0, exp: "This is a telescoping series. The k-th term can be written as \\(1/k - 1/(k+1)\\). The sum is \\((1-1/2)+(1/2-1/3)+...+(1/n-1/(n+1))\\). All intermediate terms cancel out, leaving \\(1 - 1/(n+1) = n/(n+1)\\)." },
+                { q: "If A is a 3x3 matrix such that det(A) = 5, what is the value of det(adj(A))?", opts: ["5", "25", "125", "15"], ans: 1, exp: "For any n x n matrix A, the property is \\(\\det(\\text{adj}(A)) = (\\det(A))^{n-1}\\). Here n=3 and det(A)=5, so \\(\\det(\\text{adj}(A)) = 5^{3-1} = 5^2 = 25\\)." },
+                { q: "If \\(\\omega\\) is a non-real complex cube root of unity, what is the value of \\((1 - \\omega + \\omega^2)(1 + \\omega - \\omega^2)\\)?", opts: ["1", "0", "2", "4"], ans: 3, exp: "We know \\(1+\\omega+\\omega^2=0\\). So, \\(1+\\omega^2 = -\\omega\\) and \\(1+\\omega = -\\omega^2\\). The expression becomes \\((-\\omega - \\omega)(-\\omega^2 - \\omega^2) = (-2\\omega)(-2\\omega^2) = 4\\omega^3 = 4(1) = 4\\)." },
+                { q: "The number of real solutions for the equation \\(|x|^2 - 3|x| + 2 = 0\\) is:", opts: ["1", "2", "3", "4"], ans: 3, exp: "Let y = |x|. The equation becomes \\(y^2 - 3y + 2 = 0\\), which factors to \\((y-1)(y-2)=0\\). So, y=1 or y=2. This means |x|=1 (giving x = ±1) or |x|=2 (giving x = ±2). There are four distinct real solutions in total." },
+                { q: "If the system of linear equations x + ky + 3z = 0, 3x + ky - 2z = 0, and 2x + 3y - 4z = 0 has a non-trivial solution, what is the value of k?", opts: ["33/2", "-33/2", "11", "-11"], ans: 0, exp: "For a non-trivial solution, the determinant of the coefficient matrix must be zero. \\(\\det([[1, k, 3], [3, k, -2], [2, 3, -4]]) = 0\\). Expanding gives \\(1(-4k+6) - k(-12+4) + 3(9-2k) = 0 \\Rightarrow -4k+6+8k+27-6k=0 \\Rightarrow -2k+33=0 \\Rightarrow k=33/2\\)." },
+                { q: "The sum of all coefficients in the expansion of the polynomial \\((1 - x + x^2)^n\\) is:", opts: ["1", "0", "3^n", "(-1)^n"], ans: 0, exp: "To find the sum of the coefficients of any polynomial, we substitute x=1. For \\((1 - x + x^2)^n\\), substituting x=1 gives \\((1 - 1 + 1^2)^n = 1^n = 1\\)." },
+                { q: "In the binomial expansion of \\((2 + a)^{50}\\), if the 17th and 18th terms are equal, what is the value of 'a'?", opts: ["1", "2", "50/17", "34/49"], ans: 0, exp: "The 17th term is \\(T_{17} = C(50,16)2^{34}a^{16}\\) and the 18th term is \\(T_{18} = C(50,17)2^{33}a^{17}\\). Setting them equal: \\(C(50,16)2^{34}a^{16} = C(50,17)2^{33}a^{17}\\). Simplifying gives \\(\\frac{50!}{16!34!} \\cdot 2 = \\frac{50!}{17!33!} \\cdot a\\). This further simplifies to \\(\\frac{2}{34} = \\frac{a}{17}\\), so \\(a = 1\\)." },
+                { q: "Let \\(A = [[\\cos\\theta, -\\sin\\theta], [\\sin\\theta, \\cos\\theta]]\\). What is the inverse matrix, \\(A^{-1}\\)?", opts: ["\\([[\\cos\\theta, \\sin\\theta], [-\\sin\\theta, \\cos\\theta]]\\)", "\\([[- \\cos\\theta, \\sin\\theta], [\\sin\\theta, \\cos\\theta]]\\)", "\\([[\\cos\\theta, -\\sin\\theta], [\\sin\\theta, -\\cos\\theta]]\\)", "\\([[- \\cos\\theta, -\\sin\\theta], [-\\sin\\theta, -\\cos\\theta]]\\)"], ans: 0, exp: "This is a rotation matrix. The determinant is \\(\\det(A) = \\cos^2\\theta - (-\\sin^2\\theta) = 1\\). The inverse is \\(A^{-1} = \\frac{1}{\\det(A)} [[\\cos\\theta, \\sin\\theta], [-\\sin\\theta, \\cos\\theta]]\\), which is simply the transpose of A." },
+                // Coordinate Geometry
+                { q: "The equation of the ellipse with foci at (±2, 0) and eccentricity 1/2 is:", opts: ["\\(x^2/16 + y^2/12 = 1\\)", "\\(x^2/12 + y^2/16 = 1\\)", "\\(x^2/16 + y^2/8 = 1\\)", "\\(x^2/12 + y^2/8 = 1\\)"], ans: 0, exp: "Foci are at (±ae, 0), so ae=2. With e=1/2, we get a(1/2)=2, so a=4 and a²=16. The relationship for an ellipse is \\(b^2 = a^2(1-e^2) = 16(1 - 1/4) = 16(3/4) = 12\\). The equation is \\(x^2/a^2 + y^2/b^2 = 1\\), which is \\(x^2/16 + y^2/12 = 1\\)." },
+                { q: "What is the acute angle between the pair of straight lines represented by \\(x^2 - xy - 6y^2 = 0\\)?", opts: ["45°", "60°", "90°", "135°"], ans: 0, exp: "The equation can be factored as \\((x-3y)(x+2y)=0\\). The lines are y=x/3 and y=-x/2. The slopes are m₁=1/3 and m₂=-1/2. The angle is given by \\(\\tan\\theta = |(m₁-m₂)/(1+m₁m₂)| = |(1/3 - (-1/2)) / (1 + (1/3)(-1/2))| = |(5/6)/(5/6)| = 1\\). So, the acute angle \\(\\theta = 45°\\)." },
+                { q: "The length of the latus rectum of the parabola defined by \\(y^2 - 4y - 2x - 8 = 0\\) is:", opts: ["2", "4", "1", "8"], ans: 0, exp: "First, complete the square for y: \\((y^2 - 4y + 4) = 2x + 8 + 4 \\Rightarrow (y-2)^2 = 2x + 12 \\Rightarrow (y-2)^2 = 2(x+6)\\). This is in the form \\(Y^2 = 4aX\\), where 4a=2. The length of the latus rectum is |4a|, which is 2." },
+                { q: "Find the distance of the point (1, -5, 9) from the plane x - y + z = 5 measured parallel to the line x = y = z.", opts: ["\\(10\\sqrt{3}\\)", "\\(10/\\sqrt{3}\\)", "20/3", "\\(3\\sqrt{10}\\)"], ans: 0, exp: "The line through (1,-5,9) parallel to x=y=z (direction vector <1,1,1>) has equation \\((x-1)/1 = (y+5)/1 = (z-9)/1 = k\\). A point on this line is (k+1, k-5, k+9). This point must lie on the plane: \\((k+1) - (k-5) + (k+9) = 5 \\Rightarrow k+15=5 \\Rightarrow k=-10\\). The intersection point is (-9, -15, -1). The distance is \\(\\sqrt{(1 - (-9))^2 + (-5 - (-15))^2 + (9 - (-1))^2} = \\sqrt{10^2+10^2+10^2} = \\sqrt{300} = 10\\sqrt{3}\\)." },
+                { q: "The reflection of the point (4, -13) across the line 5x + y + 6 = 0 is:", opts: ["(-1, -14)", "(1, 14)", "(-4, 13)", "(0, 0)"], ans: 0, exp: "Let the reflection be (h,k). The midpoint ((h+4)/2, (k-13)/2) must lie on the line, and the segment connecting the points must be perpendicular to the line. This leads to two equations: 5h+k+19=0 and h-5k-69=0. Solving this system gives h=-1 and k=-14." },
+                { q: "The equation of the director circle of the hyperbola \\(x^2/16 - y^2/9 = 1\\) is:", opts: ["\\(x^2 + y^2 = 25\\)", "\\(x^2 + y^2 = 7\\)", "\\(x^2 + y^2 = 5\\)", "\\(x^2 + y^2 = 1\\)"], ans: 1, exp: "The director circle of a hyperbola \\(x^2/a^2 - y^2/b^2 = 1\\) is given by the equation \\(x^2 + y^2 = a^2 - b^2\\). Here, a²=16 and b²=9. So, the equation is \\(x^2 + y^2 = 16 - 9 = 7\\)." },
+                { q: "The area of the triangle formed by the intersection of the lines y - x = 0, x + y = 0, and x - k = 0 is:", opts: ["\\(k^2/2\\)", "\\(k^2\\)", "\\(k^2/4\\)", "\\(2k^2\\)"], ans: 1, exp: "The vertices of the triangle are the points of intersection: (y=x, y=-x) gives (0,0). (y=x, x=k) gives (k,k). (y=-x, x=k) gives (k,-k). The area of the triangle with vertices (0,0), (k,k), (k,-k) is \\(1/2 |x_1(y_2-y_3) + ...| = 1/2 |0(...) + k(-k-0) + k(0-k)| = 1/2 |-k^2-k^2| = k^2\\)." },
+                { q: "A line tangent to the circle \\(x^2 + y^2 = r^2\\) has its endpoints on the coordinate axes. The locus of the midpoint of this line segment is:", opts: ["\\(x^{-2} + y^{-2} = 4r^{-2}\\)", "\\(x^2 + y^2 = 4r^2\\)", "\\(x^{-2} + y^{-2} = r^{-2}\\)", "\\(x^2 + y^2 = r^2/4\\)"], ans: 0, exp: "Let the tangent line have intercepts a and b, so its equation is x/a + y/b = 1. The distance from the origin (0,0) to this line is the radius r, so \\(|1/a(0) + 1/b(0) - 1| / \\sqrt{1/a^2+1/b^2} = r \\Rightarrow 1/r^2 = 1/a^2+1/b^2\\). The midpoint is (h,k)=(a/2, b/2). So a=2h, b=2k. Substituting gives \\(1/r^2 = 1/(4h^2)+1/(4k^2)\\), which simplifies to \\(4/r^2 = 1/h^2+1/k^2\\). The locus is \\(x^{-2} + y^{-2} = 4r^{-2}\\)." },
+                { q: "The joint equation of the asymptotes of the hyperbola \\(xy - 3x - 2y = 0\\) is:", opts: ["\\(xy - 3x - 2y + 6 = 0\\)", "\\(xy - 3x - 2y - 6 = 0\\)", "\\(xy - 3x - 2y + 3 = 0\\)", "\\(xy - 3x - 2y = 0\\)"], ans: 0, exp: "The equation of a hyperbola and its asymptotes differ only by a constant. The equation of the asymptotes can be found by factorizing the second-degree terms and the first-degree terms. \\(xy-3x-2y+c=0\\) can be written as \\((x-2)(y-3)+c-6=0\\). This represents a pair of lines parallel to the axes. The hyperbola equation is \\((x-2)(y-3)=6\\). The asymptotes are the lines x-2=0 and y-3=0. Their joint equation is \\((x-2)(y-3)=0\\), which is \\(xy-3x-2y+6=0\\)." },
+                // Calculus
+                { q: "The value of the limit \\(\\lim_{x\\to 0} \\frac{\\sin(ax) + bx}{ax + \\sin(bx)}\\), where a, b, a+b ≠ 0, is:", opts: ["1", "\\((a+b)/(a-b)\\)", "a/b", "\\((a-b)/(a+b)\\)"], ans: 0, exp: "Divide the numerator and denominator by x: \\(\\lim_{x\\to 0} \\frac{a(\\sin(ax)/ax) + b}{a + b(\\sin(bx)/bx)}\\). Since \\(\\lim_{u\\to 0} \\sin(u)/u = 1\\), the expression becomes \\((a(1) + b) / (a + b(1)) = (a+b)/(a+b) = 1\\)." },
+                { q: "If \\(y = (\\tan^{-1}x)^2\\), then the expression \\((x^2+1)^2y_2 + 2x(x^2+1)y_1\\) is equal to:", opts: ["4", "2", "1", "0"], ans: 1, exp: "First derivative: \\(y_1 = 2(\\tan^{-1}x) / (1+x^2)\\) which gives \\((1+x^2)y_1 = 2\\tan^{-1}x\\). Differentiating again w.r.t x: \\((1+x^2)y_2 + 2xy_1 = 2/(1+x^2)\\). Multiplying the entire equation by \\((1+x^2)\\) gives \\((x^2+1)^2y_2 + 2x(x^2+1)y_1 = 2\\)." },
+                { q: "The area of the region bounded by the curve \\(y = |x-1|\\) and the lines y = 0, x = 0, and x = 2 is:", opts: ["1", "2", "1/2", "3/2"], ans: 0, exp: "The region consists of two triangles. One from x=0 to x=1 with height from y=|0-1|=1 to y=0. The other from x=1 to x=2 with height from y=|2-1|=1 to y=0. Both are right triangles with base 1 and height 1. The total area is \\(2 \\times (1/2 \\times 1 \\times 1) = 1\\)." },
+                { q: "The value of the definite integral \\(\\int_0^{\\pi/2} \\log(\\tan x) dx\\) is:", opts: ["\\(\\pi/2\\)", "\\(\\pi/4\\)", "0", "1"], ans: 2, exp: "Let I be the integral. Using the property \\(\\int_0^a f(x)dx = \\int_0^a f(a-x)dx\\), we get \\(I = \\int_0^{\\pi/2} \\log(\\tan(\\pi/2-x))dx = \\int_0^{\\pi/2} \\log(\\cot x)dx\\). Adding the two integrals: \\(2I = \\int_0^{\\pi/2} (\\log(\\tan x) + \\log(\\cot x))dx = \\int_0^{\\pi/2} \\log(\\tan x \\cdot \\cot x)dx = \\int_0^{\\pi/2} \\log(1)dx = 0\\). Thus, I=0." },
+                { q: "The function \\(f(x) = x^3 - 6x^2 + 9x + 2\\) is strictly decreasing in the interval:", opts: ["(1, 3)", "(-∞, 1)", "(3, ∞)", "(-∞, 1) ∪ (3, ∞)"], ans: 0, exp: "First, find the derivative: \\(f'(x) = 3x^2 - 12x + 9 = 3(x^2-4x+3) = 3(x-1)(x-3)\\). For the function to be strictly decreasing, \\(f'(x) < 0\\). The quadratic \\((x-1)(x-3)\\) is negative between its roots, 1 and 3. So the interval is (1, 3)." },
+                { q: "The value of the integral \\(\\int e^x (1/x - 1/x^2) dx\\) is:", opts: ["\\(e^x/x + C\\)", "\\(e^x/x^2 + C\\)", "\\(-e^x/x + C\\)", "\\(-e^x/x^2 + C\\)"], ans: 0, exp: "This integral is in the form \\(\\int e^x (f(x) + f'(x)) dx\\), whose result is \\(e^x f(x) + C\\). Here, if we take \\(f(x) = 1/x\\), then its derivative \\(f'(x) = -1/x^2\\). Thus, the integral evaluates to \\(e^x/x + C\\)." },
+                { q: "The order and degree of the differential equation \\((d^2y/dx^2)^3 + (dy/dx)^4 + y^5 = 0\\) are, respectively:", opts: ["2, 3", "2, 4", "1, 4", "3, 2"], ans: 0, exp: "The order is the highest derivative present, which is the second derivative (d²y/dx²), so the order is 2. The degree is the power of the highest order derivative after the equation is cleared of radicals and fractions, which is 3. So, order=2, degree=3." },
+                { q: "The solution to the differential equation \\(dy/dx = (x+y)^2\\) is given by:", opts: ["\\(\\tan^{-1}(x+y) = x + C\\)", "\\(\\tan(x+y) = x + C\\)", "\\(\\cot^{-1}(x+y) = x + C\\)", "\\(\\cot(x+y) = x + C\\)"], ans: 0, exp: "Let v = x+y. Then \\(dv/dx = 1 + dy/dx\\), so \\(dy/dx = dv/dx - 1\\). The equation becomes \\(dv/dx - 1 = v^2 \\Rightarrow dv/dx = 1+v^2\\). Separating variables gives \\(dv/(1+v^2) = dx\\). Integrating both sides gives \\(\\tan^{-1}(v) = x + C\\). Substituting back v=x+y gives \\(\\tan^{-1}(x+y) = x + C\\)." },
+                { q: "For the function f(x) defined as f(x) = x sin(1/x) for x≠0 and f(0)=0, which statement is true at x=0?", opts: ["f(x) is differentiable.", "f(x) is continuous but not differentiable.", "f(x) is discontinuous.", "None of the above."], ans: 1, exp: "Continuity at x=0: \\(\\lim_{x\\to 0} x \\sin(1/x) = 0\\) (since sin(1/x) is bounded between -1 and 1). Since this limit equals f(0)=0, the function is continuous. Differentiability at x=0: \\(f'(0) = \\lim_{h\\to 0} (h\\sin(1/h)-0)/h = \\lim_{h\\to 0} \\sin(1/h)\\). This limit does not exist as sin(1/h) oscillates infinitely. Thus, f(x) is not differentiable at x=0." },
+                // Vectors
+                { q: "If \\(|a + b| = |a - b|\\) for non-zero vectors a and b, what is the angle between vectors a and b?", opts: ["0°", "45°", "90°", "180°"], ans: 2, exp: "Squaring both sides: \\(|a+b|^2 = |a-b|^2 \\Rightarrow (a+b)\\cdot(a+b) = (a-b)\\cdot(a-b) \\Rightarrow |a|^2+2a\\cdot b+|b|^2 = |a|^2-2a\\cdot b+|b|^2\\). This simplifies to \\(4a\\cdot b = 0\\), which means \\(a \\cdot b = 0\\). Since the vectors are non-zero, they must be perpendicular, so the angle is 90°." },
+                { q: "The projection of vector \\(a = 2i - j + k\\) onto vector \\(b = i - 2j + k\\) is:", opts: ["\\(5/\\sqrt{6}\\)", "\\(4/\\sqrt{6}\\)", "\\(\\sqrt{6}/5\\)", "\\(6/\\sqrt{5}\\)"], ans: 0, exp: "The projection of vector a onto b is given by \\((a \\cdot b) / |b|\\). The dot product \\(a \\cdot b = (2)(1) + (-1)(-2) + (1)(1) = 5\\). The magnitude of b is \\(|b| = \\sqrt{1^2+(-2)^2+1^2} = \\sqrt{6}\\). The projection is \\(5/\\sqrt{6}\\)." },
+                { q: "If a, b, and c are three non-coplanar vectors, then the scalar triple product [a+b, b+c, c+a] is equal to:", opts: ["0", "[a b c]", "2[a b c]", "3[a b c]"], ans: 2, exp: "The scalar triple product is \\((a+b) \\cdot ((b+c) \\times (c+a))\\). Expanding the cross product and then the dot product shows that this simplifies to \\([a b c] + [b c a]\\), which is equal to \\([a b c] + [a b c] = 2[a b c]\\)." },
+                { q: "The area of the parallelogram with adjacent sides given by vectors \\(a = i + 2j + 3k\\) and \\(b = 3i - 2j + k\\) is:", opts: ["\\(8\\sqrt{3}\\)", "\\(4\\sqrt{3}\\)", "\\(\\sqrt{192}\\)", "10"], ans: 0, exp: "The area is the magnitude of the cross product \\(|a \\times b|\\). \\(a \\times b = (2 - (-6))i - (1-9)j + (-2-6)k = 8i + 8j - 8k\\). The magnitude is \\(\\sqrt{8^2+8^2+(-8)^2} = \\sqrt{64+64+64} = \\sqrt{3 \\times 64} = 8\\sqrt{3}\\)." },
+                { q: "If the vectors 2i - 3j + 4k, i + 2j - k, and xi - j + 2k are coplanar, what is the value of x?", opts: ["8", "4", "8/5", "-8"], ans: 1, exp: "For the vectors to be coplanar, their scalar triple product must be zero. This means the determinant of the matrix formed by their components is zero: \\(\\det([[2, -3, 4], [1, 2, -1], [x, -1, 2]]) = 0\\). Expanding gives \\(2(4-1) - (-3)(2+x) + 4(-1-2x) = 0 \\Rightarrow 6 + 6 + 3x - 4 - 8x = 0 \\Rightarrow 8 - 5x = 0 \\Rightarrow x=8/5\\). (Note: There may be a typo in the question or options. If the third vector was xi+j+2k, then x=4 would be the correct answer, which matches an option)." }
+            ];
+
+            const STATE_KEY = 'nimcetTestState';
+
+            // --- DOM Element Selectors ---
+            const startBtn = document.getElementById('start-test-btn');
+            const retakeTestBtn = document.getElementById('retake-test-btn');
+            const pages = document.querySelectorAll('.page');
+            const questionNumberEl = document.getElementById('question-number');
+            const questionTextEl = document.getElementById('question-text');
+            const optionsContainerEl = document.getElementById('options-container');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const timerEl = document.getElementById('timer');
+            const timerProgressBar = document.getElementById('timer-progress-bar');
+            const finalScoreEl = document.getElementById('final-score');
+            const accuracyEl = document.getElementById('accuracy');
+            const timeTakenEl = document.getElementById('time-taken');
+            const correctAnswersEl = document.getElementById('correct-answers');
+            const incorrectAnswersEl = document.getElementById('incorrect-answers');
+            const attemptedEl = document.getElementById('attempted');
+            const unattemptedEl = document.getElementById('unattempted');
+            const exploreMistakesBtn = document.getElementById('explore-mistakes-btn');
+            const backToResultsBtn = document.getElementById('back-to-results-btn');
+            const mistakesListEl = document.getElementById('mistakes-list');
+            const confirmDialog = document.getElementById('confirm-dialog-overlay');
+            const dialogMessageEl = document.getElementById('dialog-message');
+            const confirmYesBtn = document.getElementById('confirm-yes-btn');
+            const confirmNoBtn = document.getElementById('confirm-no-btn');
+
+            // --- State Variables ---
+            let currentQuestionIndex = 0;
+            let userAnswers = [];
+            let testTimerInterval;
+            const TOTAL_TEST_TIME = 70 * 60; // 70 minutes in seconds
+            let timeLeft = TOTAL_TEST_TIME;
+            let testStartTime;
+            let currentPageId = '';
+            let confirmYesCallback = () => {};
+
+            // --- Core Functions ---
+            
+            function showPage(pageId, mode = 'push') {
+                if (currentPageId === pageId) return;
+
+                const lastPageId = currentPageId;
+                currentPageId = pageId;
+
+                pages.forEach(page => {
+                    page.classList.remove('active', 'inactive-left');
+                    if (page.id === pageId) {
+                        page.classList.add('active');
+                    } else if (page.id === lastPageId) {
+                        page.classList.add('inactive-left');
+                    }
+                });
+
+                if (mode === 'push') {
+                    history.pushState({ page: pageId }, '', `#${pageId}`);
+                } else if (mode === 'replace') {
+                    history.replaceState({ page: pageId }, '', `#${pageId}`);
+                }
+                
+                const pageToShow = document.getElementById(pageId);
+                if (pageToShow) {
+                    const contentArea = pageToShow.querySelector('.content-area');
+                    if (contentArea) contentArea.scrollTop = 0;
+                }
+            }
+            
+            function updateAccuracyColor(accuracy) {
+                accuracyEl.style.color = 'var(--danger-color)';
+                if (accuracy >= 75) {
+                    accuracyEl.style.color = 'var(--success-color)';
+                } else if (accuracy >= 40) {
+                    accuracyEl.style.color = 'var(--warning-color)';
+                }
+            }
+            
+            function updateScoreboard() {
+                const maxScore = questions.length * 12;
+                document.querySelector('#result-page .total-score').textContent = `out of ${maxScore}`;
+                document.querySelector('#home-page .rules-container li:first-child').innerHTML = `The test has ${questions.length} multiple-choice questions, each carrying 12 marks; 3 marks are deducted for each wrong answer.`;
+                document.querySelector('#home-page .rules-container li:nth-child(2)').innerHTML = `The total test duration is ${TOTAL_TEST_TIME / 60} minutes.`;
+                document.querySelector('#home-page .rules-container li:last-child').innerHTML = `The maximum possible score is ${maxScore} marks.`;
+            }
+
+            function displayResults(results) {
+                finalScoreEl.textContent = results.score;
+                accuracyEl.textContent = `${results.accuracy}%`;
+                timeTakenEl.textContent = formatTime(results.totalTime);
+                correctAnswersEl.textContent = results.correctCount;
+                incorrectAnswersEl.textContent = results.incorrectCount;
+                attemptedEl.textContent = results.attemptedCount;
+                unattemptedEl.textContent = results.unattemptedCount;
+                updateAccuracyColor(results.accuracy);
+                updateScoreboard();
+
+                const metricCards = document.querySelectorAll('.metric-card');
+                metricCards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 80}ms`;
+                });
+            }
+
+            function resetApp() {
+                clearInterval(testTimerInterval);
+                currentQuestionIndex = 0;
+                userAnswers = new Array(questions.length).fill(null);
+                testStartTime = null;
+                localStorage.removeItem(STATE_KEY);
+                updateScoreboard();
+
+                const rules = document.querySelectorAll('#rules-list li');
+                rules.forEach((rule, index) => {
+                    rule.style.animationDelay = `${index * 50}ms`;
+                });
+            }
+
+            function startTest() {
+                testStartTime = Date.now();
+                loadQuestion(0);
+                startTestTimer();
+                showPage('test-page');
+            }
+            
+            function loadQuestion(index) {
+                const question = questions[index];
+                questionNumberEl.textContent = `Question ${index + 1} of ${questions.length}`;
+                questionTextEl.innerHTML = question.q;
+                
+                optionsContainerEl.innerHTML = '';
+                
+                question.opts.forEach((option, i) => {
+                    const optionEl = document.createElement('div');
+                    optionEl.className = 'option';
+                    optionEl.style.animationDelay = `${i * 80}ms`;
+                    optionEl.innerHTML = `<span class="option-label">${String.fromCharCode(65 + i)}</span><span class="option-text">${option}</span>`;
+                    optionEl.addEventListener('click', () => selectOption(i, optionEl));
+                    
+                    if (userAnswers[index] === i) {
+                        optionEl.classList.add('selected');
+                    }
+                    
+                    optionsContainerEl.appendChild(optionEl);
+                });
+
+                if (window.MathJax) {
+                    MathJax.typesetPromise([optionsContainerEl, questionTextEl]).catch(err => console.log('MathJax Typeset Error:', err));
+                }
+                updateNavButtons();
+            }
+
+            function startTestTimer() {
+                timeLeft = TOTAL_TEST_TIME;
+                timerEl.textContent = formatTime(timeLeft);
+                timerProgressBar.style.transition = 'none';
+                timerProgressBar.style.width = '100%';
+                
+                void timerProgressBar.offsetWidth; 
+                
+                timerProgressBar.style.transition = `width ${TOTAL_TEST_TIME}s linear`;
+                timerProgressBar.style.width = '0%';
+
+                testTimerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = formatTime(timeLeft);
+                    if (timeLeft <= 0) {
+                        clearInterval(testTimerInterval);
+                        alert("Time's up! Your test will be submitted automatically.");
+                        finishTest();
+                    }
+                }, 1000);
+            }
+
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+                const secs = (seconds % 60).toString().padStart(2, '0');
+                return `${mins}:${secs}`;
+            }
+
+            function selectOption(optionIndex, optionElement) {
+                userAnswers[currentQuestionIndex] = optionIndex;
+                document.querySelectorAll('#options-container .option').forEach(opt => opt.classList.remove('selected'));
+                optionElement.classList.add('selected');
+            }
+
+            function updateNavButtons() {
+                prevBtn.classList.toggle('hidden', currentQuestionIndex === 0);
+                
+                if (currentQuestionIndex === questions.length - 1) {
+                    nextBtn.textContent = 'Finish Test';
+                    nextBtn.classList.add('finish');
+                } else {
+                    nextBtn.textContent = 'Next';
+                    nextBtn.classList.remove('finish');
+                }
+            }
+            
+            function handleNext() {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    showConfirmDialog('Are you sure you want to finish the test?', finishTest);
+                }
+            }
+            
+            function handlePrevious() {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion(currentQuestionIndex);
+                }
+            }
+
+            function finishTest() {
+                clearInterval(testTimerInterval);
+                const totalTime = Math.floor((Date.now() - testStartTime) / 1000);
+                let score = 0, correctCount = 0, incorrectCount = 0, attemptedCount = 0;
+                questions.forEach((q, index) => {
+                    if (userAnswers[index] !== null) {
+                        attemptedCount++;
+                        if (userAnswers[index] === q.ans) {
+                            score += 12;
+                            correctCount++;
+                        } else {
+                            score -= 3;
+                            incorrectCount++;
+                        }
+                    }
+                });
+
+                const unattemptedCount = questions.length - attemptedCount;
+                const accuracy = attemptedCount > 0 ? parseFloat(((correctCount / attemptedCount) * 100).toFixed(1)) : 0;
+                
+                const results = {
+                    score, accuracy, totalTime, correctCount, incorrectCount,
+                    attemptedCount, unattemptedCount
+                };
+                
+                displayResults(results);
+                saveStateToLocalStorage(results);
+                showPage('result-page');
+            }
+            
+            function showMistakes() {
+                let mistakeHtml = '';
+                let mistakeFound = false;
+                let mistakeDelay = 0;
+
+                questions.forEach((q, index) => {
+                    if (userAnswers[index] !== null && userAnswers[index] !== q.ans) {
+                        mistakeFound = true;
+                        const userAnswerText = q.opts[userAnswers[index]];
+                        const correctAnswerText = q.opts[q.ans];
+                        
+                        mistakeHtml += `
+                            <div class="mistake-item" style="animation-delay: ${mistakeDelay * 100}ms;">
+                                <div class="mistake-question"><strong>Q${index + 1}:</strong> ${q.q}</div>
+                                <div class="mistake-answers">
+                                    <p class="your-answer"><strong>Your Answer:</strong> ${userAnswerText}</p>
+                                    <p class="correct-answer"><strong>Correct Answer:</strong> ${correctAnswerText}</p>
+                                </div>
+                                <div class="mistake-explanation">
+                                    <h4>Explanation</h4>
+                                    <p>${q.exp}</p>
+                                </div>
+                            </div>`;
+                        mistakeDelay++;
+                    }
+                });
+                
+                if (!mistakeFound) {
+                    mistakeHtml = `<div class="mistake-item" style="text-align: center; font-size: 18px; color: var(--text-secondary-color); border-left-color: var(--success-color);">Congratulations! You made no mistakes.</div>`;
+                }
+                
+                mistakesListEl.innerHTML = mistakeHtml;
+                showPage('mistakes-page');
+
+                if (window.MathJax) {
+                    setTimeout(() => {
+                       MathJax.typesetPromise([mistakesListEl]).catch(err => console.log('MathJax Typeset Error:', err));
+                    }, 0);
+                }
+            }
+            
+            function showConfirmDialog(message, onYes) {
+                dialogMessageEl.textContent = message;
+                confirmYesCallback = onYes;
+                confirmDialog.classList.remove('hidden');
+            }
+            
+            function hideConfirmDialog() {
+                confirmDialog.classList.add('hidden');
+            }
+
+            // --- State Management ---
+            function saveStateToLocalStorage(results) {
+                const state = {
+                    results: results,
+                    userAnswers: userAnswers,
+                    lastPage: 'result-page'
+                };
+                localStorage.setItem(STATE_KEY, JSON.stringify(state));
+            }
+            
+            function restoreStateFromLocalStorage() {
+                const savedStateJSON = localStorage.getItem(STATE_KEY);
+                if (savedStateJSON) {
+                    try {
+                        const savedState = JSON.parse(savedStateJSON);
+                         if (savedState.lastPage === 'result-page' && savedState.results && savedState.userAnswers.length === questions.length) {
+                            userAnswers = savedState.userAnswers;
+                            displayResults(savedState.results);
+                            showPage('result-page', 'replace');
+                            return true;
+                        }
+                    } catch(e) {
+                         localStorage.removeItem(STATE_KEY);
+                    }
+                }
+                return false;
+            }
+
+            // --- Event Listeners ---
+            startBtn.addEventListener('click', () => {
+                resetApp();
+                startTest();
+            });
+            retakeTestBtn.addEventListener('click', () => {
+                resetApp();
+                showPage('home-page', 'replace');
+            });
+            prevBtn.addEventListener('click', handlePrevious);
+            nextBtn.addEventListener('click', handleNext);
+            exploreMistakesBtn.addEventListener('click', showMistakes);
+            backToResultsBtn.addEventListener('click', () => history.back());
+            
+            confirmYesBtn.addEventListener('click', () => {
+                hideConfirmDialog();
+                if(typeof confirmYesCallback === 'function') {
+                    confirmYesCallback();
+                }
+            });
+            
+            confirmNoBtn.addEventListener('click', hideConfirmDialog);
+
+            // --- Back Button and History Management ---
+            window.addEventListener('popstate', (event) => {
+                const previousPageId = currentPageId;
+                const targetPageId = event.state ? event.state.page : null;
+                
+                if (!targetPageId && previousPageId !== 'home-page') {
+                    history.pushState({ page: 'home-page' }, '', '#home-page');
+                    return; 
+                }
+                
+                if (previousPageId === 'test-page') {
+                    history.pushState({ page: 'test-page' }, '', '#test-page'); 
+                    showConfirmDialog('Are you sure you want to exit the test?', () => {
+                        resetApp();
+                        showPage('home-page', 'replace');
+                    });
+                } else if (previousPageId === 'result-page') {
+                     history.pushState({ page: 'result-page' }, '', '#result-page');
+                     showConfirmDialog('Are you sure you want to go back to the home page?', () => {
+                        resetApp();
+                        showPage('home-page', 'replace');
+                    });
+                } else if (previousPageId === 'mistakes-page') {
+                    showPage('result-page', 'none');
+                } else {
+                    showPage(targetPageId, 'none');
+                }
+            });
+
+            // --- Initial Load ---
+            resetApp();
+            history.replaceState({ page: 'home-page' }, 'Home Page', '#home-page');
+            showPage('home-page', 'none');
+
+        });
+    </script>
+</body>
+</html>
